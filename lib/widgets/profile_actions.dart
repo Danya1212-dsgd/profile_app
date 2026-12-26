@@ -1,4 +1,4 @@
-
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -39,18 +39,30 @@ class ProfileActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          actionItem(Icons.notifications_none, 'Уведомления'),
-          const SizedBox(width: 12),
-          actionItem(Icons.inventory_2_outlined, 'Заказы'),
-          const SizedBox(width: 12),
-          actionItem(Icons.favorite_border, 'Избранное'),
-          const SizedBox(width: 12),
-          actionItem(Icons.account_balance_wallet_outlined, '100 000 Баллов'),
-        ],
+    return ScrollConfiguration(
+      behavior: ScrollConfiguration.of(context).copyWith(
+        dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.trackpad,
+        },
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            actionItem(Icons.notifications_none, 'Уведомления'),
+            const SizedBox(width: 12),
+            actionItem(Icons.inventory_2_outlined, 'Заказы'),
+            const SizedBox(width: 12),
+            actionItem(Icons.favorite_border, 'Избранное'),
+            const SizedBox(width: 12),
+            actionItem(
+              Icons.account_balance_wallet_outlined,
+              '100 000 Баллов',
+            ),
+          ],
+        ),
       ),
     );
   }
